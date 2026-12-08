@@ -5,6 +5,7 @@ import os
 import subprocess
 import sys
 from ctypes import CDLL
+os.environ.setdefault('GSK_RENDERER', 'cairo')  # GL renderer init (NVIDIA) costs ~80ms of startup for a static menu
 CDLL('libgtk4-layer-shell.so')
 
 import gi

@@ -2,7 +2,7 @@
 -- have to hand these back explicitly — require("programs") to use them.
 return {
 	terminal = "ghostty",
-	fileManager = "thunar",
+	fileManager = "luciole",
 	menu = "walker",
 	browser = "brave-origin",
 	tasks = "btop",

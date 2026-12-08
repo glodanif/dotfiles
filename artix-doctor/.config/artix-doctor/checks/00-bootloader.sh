@@ -123,8 +123,10 @@ else
     warn "plymouth theme not set or using fallback 'text'" "Set a theme and rebuild initramfs:" "sudo plymouth-set-default-theme -R <theme>"
 fi
 
-if [[ -f /etc/local.d/plymouth-quit.start && -x /etc/local.d/plymouth-quit.start ]]; then
-    ok "plymouth-quit.start present and executable"
+# plymouth is quit by greetd's start_pre (system/etc/conf.d/greetd, drift checked in 22-seat).
+# Quitting it from local.d runs after autologin and leaves tty1's keyboard live.
+if [[ -e /etc/local.d/plymouth-quit.start ]]; then
+    err "stale /etc/local.d/plymouth-quit.start — greetd's start_pre quits plymouth now" "Remove it:" "sudo rm /etc/local.d/plymouth-quit.start"
 else
-    err "plymouth-quit.start missing — plymouth won't quit after boot" "Create it:" "sudo sh -c 'printf \"#!/bin/sh\nplymouth quit --wait\n\" > /etc/local.d/plymouth-quit.start && chmod +x /etc/local.d/plymouth-quit.start'"
+    ok "plymouth quit by greetd start_pre (no local.d hook)"
 fi

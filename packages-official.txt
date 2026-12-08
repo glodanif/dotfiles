@@ -76,6 +76,7 @@ linux-headers
 linux-lts
 linux-lts-headers
 logrotate
+luciole
 lvm2
 man-db
 man-pages
@@ -162,6 +163,7 @@ virt-manager
 waybar
 webkit2gtk-4.1
 wget
+wine
 wireguard-tools
 wiremix
 wireplumber

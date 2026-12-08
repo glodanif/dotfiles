@@ -74,8 +74,14 @@ case "$1" in
             echo "wg-quick failed to bring the interface up — see its output above"
             exit 1
         fi
-        sleep 3
-        LAST_HANDSHAKE=$(sudo wg show all latest-handshakes | awk '{print $3}')
+        # The first handshake can take several seconds (seen: ~4s), so poll
+        # instead of a fixed sleep. The ping gives wireguard traffic to
+        # trigger it — without traffic or keepalive it never initiates.
+        for _ in {1..15}; do
+            ping -c1 -W1 10.2.0.1 &>/dev/null
+            LAST_HANDSHAKE=$(sudo wg show all latest-handshakes | awk '{print $3}')
+            [[ -n $LAST_HANDSHAKE && $LAST_HANDSHAKE != 0 ]] && break
+        done
         NOW=$(date +%s)
         if [ -z "$LAST_HANDSHAKE" ] || [ $((NOW - LAST_HANDSHAKE)) -gt 30 ]; then
             echo "VPN connected but no handshake — keys may be stale, regenerate config"
@@ -111,4 +117,3 @@ case "$1" in
 esac
 
 pkill -SIGRTMIN+$WAYBAR_SIGNAL waybar
-

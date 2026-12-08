@@ -22,3 +22,13 @@ export VISUAL=nvim
 export BAT_THEME=ansi
 export SUDO_EDITOR="$EDITOR"
 
+
+# Agent command shells (zsh -c with CLAUDECODE/Codex set) get bash-ish globbing
+# and splitting. Scripts don't: ZSH_EXECUTION_STRING is only set for -c, so
+# #!/bin/zsh scripts the agent runs keep normal zsh semantics.
+[[ -n $ZSH_EXECUTION_STRING && ( -n $CLAUDECODE || -n $CODEX_THREAD_ID ) ]] &&
+  setopt sh_word_split no_nomatch no_equals
+
+# SSH logins don't inherit the desktop's SSH_AUTH_SOCK; reuse the running
+# gcr-ssh-agent so keys unlocked on the desktop (or via ssh-add here) work.
+[[ -n $SSH_CONNECTION && -S /run/user/$UID/gcr/ssh ]] && export SSH_AUTH_SOCK=/run/user/$UID/gcr/ssh

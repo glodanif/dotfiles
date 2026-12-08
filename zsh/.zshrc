@@ -53,3 +53,8 @@ export PATH="$PATH:$HOME/.pub-cache/bin"
 
 # Machine-specific env — untracked, like ~/.ssh/config.local
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
+
+## [Completion]
+## Completion scripts setup. Remove the following line to uninstall
+[[ -f /home/glodanif/.dart-cli-completion/zsh-config.zsh ]] && . /home/glodanif/.dart-cli-completion/zsh-config.zsh || true
+## [/Completion]

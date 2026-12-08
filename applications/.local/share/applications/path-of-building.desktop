@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Path of Building
+GenericName=Path of Exile build planner
+Exec=env WINEPREFIX=/home/glodanif/.local/share/wine-pob wine "/home/glodanif/.local/share/wine-pob/drive_c/users/glodanif/AppData/Roaming/Path of Building Community/Path of Building.exe"
+Path=/home/glodanif/.local/share/wine-pob/drive_c/users/glodanif/AppData/Roaming/Path of Building Community
+Icon=/home/glodanif/.local/share/applications/icons/path-of-building.png
+StartupWMClass=path of building.exe
+Categories=Game;
+Terminal=false

@@ -111,3 +111,18 @@ hl.window_rule({
 	},
 	no_max_size = true,
 })
+
+-- Awakened PoE Trade: full-screen transparent XWayland overlay. Hyprland's blur
+-- behind transparent windows smeared the whole game, so strip all decoration.
+hl.window_rule({
+	name = "poe-overlay",
+	match = {
+		class = "^awakened-poe-trade$",
+	},
+	no_blur = true,
+	no_shadow = true,
+	no_dim = true,
+	no_anim = true,
+	border_size = 0,
+	rounding = 0,
+})
